@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Explore{% endblock %}
+
+{% block content %}
+
+<style>
+body {
+    background-image: url('https://images.unsplash.com/photo-1508057198894-247b23fe5ade');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+}
+
+.overlay {
+    background: rgba(0,0,0,0.65);
+    padding: 30px;
+    border-radius: 15px;
+    color: white;
+    margin: 50px;
+    backdrop-filter: blur(6px);
+}
+</style>
+
+<div class="overlay">
+
+    <h2 class="text-center mb-4">🌍 Explore Cities</h2>
+    <button onclick="history.back()" class="btn btn-secondary">⬅ Back</button>
+<a href="/" class="btn btn-dark">🏠 Home</a>
+    <!-- Search box -->
+    <form action="/city_places" method="GET" class="mb-4 text-center">
+        <input type="text" name="city" class="form-control w-50 d-inline" placeholder="Search City">
+        <button class="btn btn-warning mt-2">Search</button>
+    </form>
+
+    <!-- City cards -->
+    <div class="row">
+        {% for city, place in cities.items() %}
+        <div class="col-md-3 mb-3">
+            <div class="card text-center shadow">
+                <div class="card-body">
+                    <h5>{{ city.title() }}</h5>
+                    <a href="/city_places?city={{ city }}" class="btn btn-primary">View</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+{% endblock %}

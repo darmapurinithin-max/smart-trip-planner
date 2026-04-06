@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Plan Trip{% endblock %}
+
+{% block content %}
+
+<style>
+body {
+    background-image: url('https://images.unsplash.com/photo-1488646953014-85cb44e25828');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;
+}
+
+.overlay {
+    background: rgba(0,0,0,0.65);
+    padding: 40px;
+    border-radius: 15px;
+    color: white;
+    max-width: 600px;
+    margin: 100px auto;
+    backdrop-filter: blur(6px);
+}
+</style>
+
+<div class="overlay">
+    <h2 class="text-center">🗺️ Plan Your Route</h2>
+    <button onclick="history.back()" class="btn btn-secondary">⬅ Back</button>
+<a href="/" class="btn btn-dark">🏠 Home</a>
+    <form action="/calculate" method="POST">
+
+        <div id="city-fields">
+            <input type="text" name="city" class="form-control mb-2" placeholder="Enter Place 1" required>
+            <input type="text" name="city" class="form-control mb-2" placeholder="Enter Place 2" required>
+        </div>
+
+        <button type="button" class="btn btn-warning mt-2" onclick="addField()">➕ Add Place</button>
+        <button type="submit" class="btn btn-success mt-2">🚀 Show Route</button>
+
+    </form>
+</div>
+
+<script>
+function addField() {
+    var container = document.getElementById("city-fields");
+    if (container.children.length < 5) {
+        var input = document.createElement("input");
+        input.type = "text";
+        input.name = "city";
+        input.className = "form-control mb-2";
+        input.placeholder = "Enter Another Place";
+        container.appendChild(input);
+    }
+}
+</script>
+
+{% endblock %}

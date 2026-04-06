@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Places{% endblock %}
+{% block content %}
+
+<h2>Famous Places in {{ city.title() }}</h2>
+
+<div class="row">
+{% for place in places %}
+    <div class="col-md-4 mb-3">
+        <div class="card">
+            <img src="{{ place.img }}" class="card-img-top">
+            <div class="card-body">
+                <h5>{{ place.name }}</h5>
+                <p>{{ place.desc }}</p>
+            </div>
+        </div>
+    </div>
+{% endfor %}
+</div>
+
+{% endblock %}

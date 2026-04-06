@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+body {
+    background-image: url('https://images.unsplash.com/photo-1501785888041-af3ef285b470');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;
+}
+
+.overlay {
+    background: rgba(0,0,0,0.6);
+    padding: 40px;
+    border-radius: 15px;
+    color: white;
+    text-align: center;
+    max-width: 600px;
+    margin: 120px auto;
+    backdrop-filter: blur(5px);
+}
+</style>
+
+<div class="overlay">
+    <h1>Plan Your Perfect Journey ✈️</h1>
+    <p>Optimize routes. Estimate budget. Explore cities.</p>
+    <a href="/plan" class="btn btn-light btn-lg mt-3">Start Planning</a>
+</div>
+
+{% endblock %}
